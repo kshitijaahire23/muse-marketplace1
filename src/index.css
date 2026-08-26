@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background-color: #F5A8C4;
+    color: #341F29;
+  }
+  :focus-visible {
+    outline: 2px solid #D6407C;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .eyebrow {
+    @apply font-tag text-[11px] tracking-[0.18em] uppercase text-rose;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-pin bg-rose-gradient text-white px-6 py-3 font-body font-semibold text-sm shadow-pin transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-pin border-2 border-rose/30 bg-white text-rose-dark px-6 py-3 font-body font-semibold text-sm transition-colors duration-200 hover:bg-petal-light hover:border-rose/50;
+  }
+  .card {
+    @apply rounded-card bg-white shadow-soft;
+  }
+  .field {
+    @apply w-full rounded-xl border-2 border-plum/10 px-4 py-3 text-sm bg-white focus:border-rose outline-none transition-colors placeholder:text-plum/35;
+  }
+  .field-error {
+    @apply border-bloom focus:border-bloom;
+  }
+  .field-error-msg {
+    @apply text-xs text-bloom-dark mt-1 block;
+  }
+}
+
+@keyframes storyProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px) translateX(-50%); }
+  to { opacity: 1; transform: translateY(0) translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
